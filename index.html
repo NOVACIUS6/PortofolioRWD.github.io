@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="description" content="Portofolio singkat Muhammad Malik Abdul Aziz — web developer muda, fokus pada web development, UI/UX, dan proyek perangkat lunak." />
+<title>Portofolio - Muhammad Malik Abdul Aziz</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">Muhammad Malik Abdul Aziz</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="Navigasi utama">
+      <a href="index.html" class="active">Beranda</a>
+      <a href="portofolio.html">Portofolio</a>
+      <a href="contact.html">Kontak</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <h1>Halo, saya <span class="accent">Muhammad Malik Abdul Aziz</span></h1>
+      <p>Saya mahasiswa Teknik Informatika di Institut Teknologi PLN. Fokus saya: web development, UI/UX, dan pengembangan game 2D — membuat solusi digital yang berguna dan mudah digunakan.</p>
+      <a class="btn" href="portofolio.html">Lihat Portofolio</a>
+    </div>
+    <div class="hero-photo">
+      <img src="assets/image (1).png" alt="Foto profil Muhammad Malik Abdul Aziz" />
+    </div>
+  </div>
+</section>
+
+<section class="about container">
+  <h2>Tentang Saya</h2>
+  <p>Saya berasal dari Jakarta. Pendidikan: S1 Teknik Informatika — Institut Teknologi PLN. Minat utama saya meliputi Web Development, Mobile App, UI/UX, dan Game Development (Unity 2D).</p>
+  <ul class="about-list">
+    <li><strong>Pendidikan:</strong> S1 Teknik Informatika — Institut Teknologi PLN</li>
+    <li><strong>Organisasi:</strong> HIMAKA</li>
+    <li><strong>Minat:</strong> Frontend, Backend, DevOps ringan, UI/UX</li>
+  </ul>
+</section>
+
+<section class="skills container">
+  <h2>Skills / Keahlian</h2>
+  <div class="skill-grid">
+    <div class="skill">
+      <label>HTML &amp; CSS</label>
+      <div class="progress" data-value="90"><span style="width:90%"></span></div>
+    </div>
+    <div class="skill">
+      <label>JavaScript</label>
+      <div class="progress" data-value="75"><span style="width:75%"></span></div>
+    </div>
+    <div class="skill">
+      <label>PHP &amp; MySQL</label>
+      <div class="progress" data-value="70"><span style="width:70%"></span></div>
+    </div>
+    <div class="skill">
+      <label>Unity (Dasar)</label>
+      <div class="progress" data-value="60"><span style="width:60%"></span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>&copy; <span id="year"></span> Muhammad Malik Abdul Aziz — Portofolio</p>
+    <p>Link penting: <a href="https://itpln.ac.id" target="_blank" rel="noopener noreferrer">ITPLN</a></p>
+  </div>
+</footer>
+
+<script>
+/* Minimal JS: toggle nav & set year */
+(function(){
+  const navToggle = document.getElementById('navToggle');
+  const siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', function(){
+    const expanded = this.getAttribute('aria-expanded') === 'true';
+    this.setAttribute('aria-expanded', String(!expanded));
+    siteNav.classList.toggle('open');
+  });
+  // Close nav when a link is clicked (mobile)
+  siteNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navToggle.setAttribute('aria-expanded', 'false');
+    siteNav.classList.remove('open');
+  }));
+  // Set current year
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+})();
+</script>
+
+</body>
+</html>

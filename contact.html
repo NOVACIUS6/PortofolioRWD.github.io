@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Kontak - Muhammad Malik Abdul Aziz</title>
+<meta name="description" content="Form kontak untuk request proyek atau konsultasi — Nama Anda, web developer muda." />
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">Muhammad Malik Abdul Aziz</a>
+    <button class="nav-toggle" id="navToggle3" aria-label="Buka navigasi" aria-expanded="false" aria-controls="siteNav3">☰</button>
+    <nav class="site-nav" id="siteNav3" aria-label="Navigasi utama">
+      <a href="index.html">Beranda</a>
+      <a href="portofolio.html">Portfolio</a>
+      <a href="contact.html" class="active">Kontak</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="container">
+  <h1>Form Request Project</h1>
+  <p>Isi form di bawah jika Anda ingin memesan jasa pembuatan website / konsultasi teknologi.</p>
+
+  <form id="projectForm" class="form-grid" novalidate>
+    <label for="name">Nama
+      <input type="text" name="name" id="name" required placeholder="Nama lengkap">
+    </label>
+
+    <label for="email">Email
+      <input type="email" name="email" id="email" required placeholder="email@domain.com">
+    </label>
+
+    <label for="service">Jenis Layanan
+      <select name="service" id="service" required>
+        <option value="">-- Pilih layanan --</option>
+        <option value="web">Pembuatan Website</option>
+        <option value="consult">Konsultasi Teknologi</option>
+        <option value="portfolio">Review Portfolio</option>
+      </select>
+    </label>
+
+    <label for="message" class="full">Deskripsi / Pesan
+      <textarea name="message" id="message" rows="6" placeholder="Jelaskan secara singkat kebutuhan Anda" required></textarea>
+    </label>
+
+    <fieldset class="full">
+      <legend>Pilihan tambahan</legend>
+      <label><input type="checkbox" name="opt" value="design"> Butuh desain UI/UX</label>
+      <label><input type="checkbox" name="opt" value="deploy"> Butuh bantuan deploy</label>
+    </fieldset>
+
+    <fieldset class="full">
+      <legend>Metode kontak</legend>
+      <label><input type="radio" name="contact_method" value="email" checked> Email</label>
+      <label><input type="radio" name="contact_method" value="whatsapp"> WhatsApp</label>
+    </fieldset>
+
+    <div class="form-actions full">
+      <button type="submit" class="btn">Kirim Request</button>
+    </div>
+  </form>
+
+  <div id="formMessage" aria-live="polite" class="form-message" hidden></div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>&copy; <span id="year3"></span> Muhammad Malik Abdul Aziz — Portofolio</p>
+    <p>Link penting: <a href="https://itpln.ac.id" target="_blank" rel="noopener noreferrer">ITPLN</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // nav toggle (accessible)
+  const navToggle = document.getElementById('navToggle3');
+  const siteNav = document.getElementById('siteNav3');
+  if (navToggle && siteNav) {
+    navToggle.addEventListener('click', function(){
+      const expanded = this.getAttribute('aria-expanded') === 'true';
+      this.setAttribute('aria-expanded', String(!expanded));
+      siteNav.classList.toggle('open');
+    });
+    siteNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navToggle.setAttribute('aria-expanded', 'false');
+      siteNav.classList.remove('open');
+    }));
+  }
+
+  // set current year
+  const y = document.getElementById('year3');
+  if (y) y.textContent = new Date().getFullYear();
+
+  // simple client-side form handling (no network)
+  const form = document.getElementById('projectForm');
+  const msg = document.getElementById('formMessage');
+  if (form && msg) {
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      // use browser validation first
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      const data = new FormData(form);
+      const name = data.get('name') || 'Pengguna';
+      const method = data.get('contact_method') || 'email';
+      // simulate submit
+      msg.hidden = false;
+      msg.className = 'form-message success';
+      msg.textContent = 'Terima kasih, ' + name + '. Request Anda telah diterima. Saya akan menghubungi via ' + method + '.';
+      form.reset();
+      // hide notification after a while
+      setTimeout(() => {
+        msg.hidden = true;
+      }, 8000);
+    });
+  }
+})();
+</script>
+</body>
+</html>
